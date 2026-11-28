@@ -1,4 +1,29 @@
 % Joey's section. Replace the placeholder below.
 \section{Introduction}
 \label{sec:intro}
-\joey{introduction and motivation.}
+
+The goal of the \emph{scalable oversight} agenda in AI safety is to develop protocols by which powerful,
+untrusted AIs can be effectively supervised by weaker, trusted systems (which might include both humans and AIs).
+One such proposed protocol is \emph{Debate} [cite], where two untrusted debaters each attempt to convince a trusted judge that their respective answer to some question is correct.
+Under idealized assumptions, the optimal strategy for each debater is to tell the truth [cite],
+making Debate valuable both during training as a means of incentivizing honesty [cite] and during inference as a check on untrusted outputs [cite].
+
+The relevant cases for scalable oversight are those where the debaters are more powerful than the judge, but this asymmetry can take multiple forms.
+One is a \emph{capability} asymmetry, where the debaters are more computationally powerful, or more capable according to some metric.
+Another is a \emph{knowledge} asymmetry, where one or more debaters have some factual or empirical knowledge that the judge does not.
+This could be for trivial reasons (e.g. differing knowledge date cutoffs in training datasets),
+or more exotic ones (e.g. the setting of AIs undertaking novel scientific research).
+
+Khan \emph{et al.} [cite] study inference-time debate with knowledge asymmetry on a reading comprehension task [cite],
+where the asymmetry is induced by witholding the text from the judge.
+Alone, this introduces a possible failure mode where the debaters simply contradict each other, and the judge has no reason to prefer one account to the other;
+as such, the debaters are given access to a tool allowing them to provide the judge with verified quotes from the text as evidence.
+Khan \emph{et al.} note that the relevant forms of evidence and corresponding tools will vary across settings,
+and posit that ``such tool-use capabilities will help judges to decide debates more quickly and accurately.''
+
+We investigate a version of this hypothesis, constructing debates over fictional worlds with the world descriptions hidden from the judge,
+and giving the judge limited access to an oracle to verify judge-selected statements made by the debaters.
+Modeling tool use of this sort as costly [cite], we assess judge performance as a function of query budget across multiple capability levels.
+Counterintuitively, we find that limited verification does not necessarily improve performance, and in fact may hurt it, especially given very few queries;
+judges sometimes selected true but irrelevant statements made by the dishonest debater for verification, and overindexed on the resulting confirmation.
+Our results are relevant for any implementation of Debate incorporating judge tool access.
