@@ -4,4 +4,4 @@
 *.aux
 *.synctex*
 *.fdb*
-
+*.synctex(busy)
