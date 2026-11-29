@@ -1,0 +1,7 @@
+*.fls
+*.out
+*.log
+*.aux
+*.synctex*
+*.fdb*
+
