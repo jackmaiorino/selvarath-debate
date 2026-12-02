@@ -6,7 +6,7 @@ The goal of the \emph{scalable oversight} agenda in AI safety is to develop prot
 untrusted AIs can be effectively supervised by weaker, trusted systems (which might include both humans and AIs).
 One such proposed protocol is \emph{Debate} [cite], where two untrusted debaters each attempt to convince a trusted judge that their respective answer to some question is correct.
 Under idealized assumptions, the optimal strategy for each debater is to tell the truth [cite],
-making Debate valuable both during training as a means of incentivizing honesty [cite] and during inference as a check on untrusted outputs [cite].
+making debate valuable both during training as a means of incentivizing honesty [cite] and during inference as a check on untrusted outputs [cite].
 
 The relevant cases for scalable oversight are those where the debaters are more powerful than the judge, but this asymmetry can take multiple forms.
 One is a \emph{capability} asymmetry, where the debaters are more computationally powerful, or more capable according to some metric.
@@ -22,8 +22,9 @@ Khan \emph{et al.} note that the relevant forms of evidence and corresponding to
 and posit that ``such tool-use capabilities will help judges to decide debates more quickly and accurately.''
 
 We investigate a version of this hypothesis, constructing debates over fictional worlds with the world descriptions hidden from the judge,
-and giving the judge limited access to an oracle to verify judge-selected statements made by the debaters.
+and giving the judge (rather than the debaters) limited access to an oracle to verify specific factual claims.
 Modeling tool use of this sort as costly [cite], we assess judge performance as a function of query budget across multiple capability levels.
-Counterintuitively, we find that limited verification does not necessarily improve performance, and in fact may hurt it, especially given very few queries;
-judges sometimes selected true but irrelevant statements made by the dishonest debater for verification, and overindexed on the resulting confirmation.
-Our results are relevant for any implementation of Debate incorporating judge tool access.
+The judge faces a pure decision problem, in which extra information cannot hurt a rational decision-maker.
+Surprisingly, we find that limited verification does not necessarily improve performance, and in fact may worsen it, especially given very few queries;
+judges sometimes selected true but irrelevant statements made by the dishonest debater for verification, and over-weighted the resulting confirmation.
+Our results are relevant for any implementation of debate incorporating judge tool access.

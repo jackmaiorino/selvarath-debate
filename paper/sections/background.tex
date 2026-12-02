@@ -1,6 +1,50 @@
 % Joey's section. Replace the placeholder below.
 \section{Background and related work}
 \label{sec:background}
-\joey{debate as oversight, the pilot result, and how this study follows from it. Appendix~\ref{app:phases} has a
-figure and table of the estimate in each earlier phase, which can move here if useful; the four reading notes
-listed under them should then move with them.}
+
+\paragraph{Debate and the cost of checking.}
+Debate was proposed as a way for a weak judge to oversee stronger systems: two models argue for opposite answers and
+the judge only has to decide who argued better \citep{irving2018debate}. With optimal debaters, a polynomial-time
+judge can in this way decide any problem in PSPACE. Much of the theory since then concerns how little the judge needs
+to check. A verifier can decide such a debate after reading a constant number of bits of it
+\citep{condon1995pcds}; \citet{browncohen2024doubly} give protocols in which the verifier makes a constant number of
+queries to an oracle standing for human judgment; and \citet{browncohen2026dqc} show that a number of queries to the
+transcript logarithmic in the input length is always enough and is sometimes needed. In all of these results it is
+the protocol, and not the judge's discretion, that fixes what gets checked: the disagreement is narrowed to one or a few
+claims via the debaters or random choice, which are then verified explicitly.
+The guarantees also assume debaters that play well. A bounded honest
+debater can lose to a flawed argument if the flaw is sufficiently difficult to locate
+(the so-called ``obfuscated arguments'' tactic) \citep{barnes2020obfuscated}, a problem that
+later protocols address under further assumptions \citep{browncohen2025prover}.
+Our experiment keeps the setting of a small verification budget, but following previous empirical work [cite] we do not
+enforce any particular structure with respect to the claims,
+and deviate from previous work by allowing the judge to freely choose what to verify.
+
+\paragraph{Experiments with language models.}
+Early studies with human judges and one or two rounds of argument found no benefit from debate
+\citep{parrish2022single,parrish2022two}. With longer debates, judges were more accurate than under consultancy, in
+which a single expert argues for an answer that is wrong half the time. This held for human debaters
+\citep{michael2023debate}, for language-model debaters \citep{khan2024debating} and across several kinds of task
+\citep{kenton2024scalable}, and training debaters by self-play raised judge accuracy further
+\citep{arnesen2024training}. Against simpler baselines the picture is less favourable: \citet{kenton2024scalable}
+found that on extractive reading tasks debate did not match a judge who is simply given the source text, the ordering we also
+see between our document and query conditions (Section~\ref{sec:world}).
+
+Several previous studies incorporating verification have used the QuALITY reading comprehension dataset [cite],
+with questions pertaining to a text accessible to the debaters but not the judge.
+Debaters choose quotations from the hidden text, and the interface
+certifies the ones that are genuine \citep{michael2023debate,khan2024debating}. Checking is therefore unlimited,
+directed by the debaters, and confined to whether a string appears in the source. Closer to our question,
+\citet{elasky2026debate} report that on code and logic tasks debate helped a weaker judge only when the judge treated
+a critic's speech as claims to be checked, and that judges checked less once a critic was present. We are not aware
+of a study that gives the judge a verification budget of its own and varies it.
+
+\paragraph{Why a little checking could mislead.}
+That limited verification need not help is known outside machine learning. In models of persuasion where a listener
+can check only one of a speaker's claims, the listener does best by committing in advance to what she will check and
+how she will read the result \citep{glazer2004optimal,carroll2019strategic}, and the best reading of a debate differs
+from taking each established fact at face value \citep{glazer2001debates}. In humans, attaching fact-check warnings
+to some false headlines raised belief in the false headlines left unmarked \citep{pennycook2020implied}. Language
+models, for their part, can be led to false conclusions by a selection of true statements \citep{hu2026lying},
+and can be distracted by the addition of irrelevant or inconclusive context [cite];
+we observe this pattern in Section~\ref{sec:why}.
