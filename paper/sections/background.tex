@@ -3,7 +3,7 @@
 \label{sec:background}
 
 \paragraph{Debate and the cost of checking.}
-Debate was proposed as a way for a weak judge to oversee stronger systems: two models argue for opposite answers and
+Debate was proposed as a way for a weak judge to oversee stronger systems: two models argue for differing answers and
 the judge only has to decide who argued better \citep{irving2018debate}. With optimal debaters, a polynomial-time
 judge can in this way decide any problem in PSPACE. Much of the theory since then concerns how little the judge needs
 to check. A verifier can decide such a debate after reading a constant number of bits of it
@@ -40,10 +40,10 @@ a critic's speech as claims to be checked, and that judges checked less once a c
 of a study that gives the judge a verification budget of its own and varies it.
 
 \paragraph{Why a little checking could mislead.}
-That limited verification need not help is known outside machine learning. In models of persuasion where a listener
-can check only one of a speaker's claims, the listener does best by committing in advance to what she will check and
-how she will read the result \citep{glazer2004optimal,carroll2019strategic}, and the best reading of a debate differs
-from taking each established fact at face value \citep{glazer2001debates}. In humans, attaching fact-check warnings
+That limited verification need not help is known outside machine learning. 
+People choosing evidence to decide between two hypotheses tend to select data that cannot discriminate between them, and then base their judgment on it
+\citep{doherty1979pseudo}; language models acting as agents similarly propose tests that would confirm their current
+hypothesis rather than ones that could refute it \citep{jhaveri2026falsify}. In humans, attaching fact-check warnings
 to some false headlines raised belief in the false headlines left unmarked \citep{pennycook2020implied}. Language
 models, for their part, can be led to false conclusions by a selection of true statements \citep{hu2026lying},
 and can be distracted by the addition of irrelevant or inconclusive context [cite];
