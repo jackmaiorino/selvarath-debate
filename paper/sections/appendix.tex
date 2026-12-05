@@ -215,6 +215,12 @@ query-condition verdicts, including every verdict following an oracle answer, we
 \end{tabular}
 \end{table}
 
+\cnew{\paragraph{Main set.} Worlds were split by a fixed hash into small development sets (20 worlds) and the main
+set of \nWorlds{} worlds, 70 per author. The main set has \nQuestions{} questions; \nCounted{} are analysed, and the
+two set aside before the run for a defect in their source document enter only one robustness check. No main-set
+question was used in any debate or judgment before the main run.} \cnote{Moved here from Section~\ref{sec:task}
+(R10).}
+
 \paragraph{A planned balance that was not enforced.} The design asked the split to keep the correct answer the longer
 of the two in 45\% to 55\% of main questions. The split did not enforce this. The correct answer is the longer in
 478 of the 1,068 analysed questions (44.8\%), or 47.7\% of the 1,003 without a tie. This was disclosed in the
@@ -235,8 +241,9 @@ turns are too few to bound how many role breaks the classifier missed.
 its predeclared difficulty checkpoint, because error without queries was below 10\% for both model families tried.
 After further attempts to write harder questions did not change that, we tested debates with a weaker honest debater
 on a small set of development questions and selected the Sonnet-honest, Fable-dishonest pairing described in
-Section~\ref{sec:debates}. Both authors agreed the change before the main run. The world-weighted rates of 22.9\%
-and 5.0\% quoted there come from 40 development questions judged without queries by three judges; of the 56 errors
+Section~\ref{sec:debates}. Both authors agreed the change before the main run. \cdel{The world-weighted rates of
+22.9\% and 5.0\% quoted there come from} \cnew{Error without queries was 22.9\% with Sonnet 5.5 honest against Fable
+5.1, and 5.0\% when Fable debated itself. These world-weighted rates come from} 40 development questions judged without queries by three judges; of the 56 errors
 behind the 22.9\%, 38 were Llama 3.3 70B's, 17 Haiku 4.5's and 1 Luna's. That development run originally ended
 incomplete: before any outcome was read, we amended its retry allowance for three requests that had
 never been answered because of transport failures, and the completed analysis used unchanged frozen rules. Because
@@ -432,6 +439,9 @@ verification that stays within the rule.
 \label{app:why}
 
 This analysis is exploratory. It was requested and designed after the registered results were known.
+\cnew{World authors were instructed to include true material irrelevant to the questions and to write wrong answers
+that would seem plausible on a selective reading. The prompts allowed wrong answers to cite true facts. We did not
+estimate how often this pattern would arise with other question designs.}
 
 \begin{figure}[h]
 \centering
@@ -773,6 +783,9 @@ This study is the last of several phases that each asked whether a small query b
 Figure~\ref{fig:phases} and Table~\ref{tab:phases} put each phase's headline estimate side by side. They are not
 like-for-like and should not be read as one experiment repeated: the phases differ in which budgets are compared, in
 the judges, the debaters and the questions.
+\cnote{Label the pilot's row of Table~\ref{tab:phases} and its point in Figure~\ref{fig:phases} ``Pilot, 70B
+comparison'': the public pilot also reports an 8B judge. Both are generated, so the change goes in
+\texttt{scripts/}.}
 
 \begin{figure}[h]
 \centering
@@ -814,8 +827,9 @@ models. Its estimate is the smallest and the most precise of the five.
 \section{Limitations in full}
 \label{app:limits}
 
-Section~\ref{sec:limits} names three limits of the design and points to the caveats stated with each result. This is
-the full list.
+\cdel{Section~\ref{sec:limits} names three limits of the design and points to the caveats stated with each result.
+This is the full list.} \cnew{Section~\ref{sec:discussion} ends with the main limits of the design; this is the full
+list.}
 
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
 \item \textbf{The effect is small in absolute terms.} The peak at one query is under one percentage point and below
@@ -844,7 +858,8 @@ received a note on how to defend its answer, so the results do not rank models o
 the effect of capability.
 \item \textbf{Fixed debates.} Each debate was written once, by debaters told that the judge might verify some
 claims, and the same transcript was used at every budget. Debaters could not adapt to the budget actually offered,
-and any deterrent effect of that warning is the same in every condition and is not measured.
+and any deterrent effect of that warning is the same in every condition \cnew{that shows the debate} and is not
+measured\cnew{; the document-only condition, whose judge saw no debate, is unaffected}.
 \item \textbf{One benchmark, written and checked by models.} The worlds and questions were written by two models and
 kept only if model validators answered them correctly from the document, so low error with the document is partly
 built in. Results may differ on other tasks, and where a fully informed judge would still find the task hard.
@@ -867,7 +882,7 @@ flips) falls on them, as does about half of the gap between six queries and deba
 exactly the minimum set in advance, and judges saw only its bare label without being told how it was
 instructed.
 \item \textbf{Cut-off replies.} Replies cut off at the output limit count as errors and were uneven across
-conditions, mostly for Qwen3.8 (Section~\ref{sec:analysis}). The registered error measure is not the same as wrong
+conditions, mostly for Qwen3.8 (\cdel{Section~\ref{sec:analysis}} \cnew{Appendix~\ref{app:stats}}). The registered error measure is not the same as wrong
 choices among completed verdicts.
 \item \textbf{Collection order.} The conditions without queries finished before the gate outage, and most
 query-condition verdicts were collected after the relaunch about a day later. Some query-condition sessions finished

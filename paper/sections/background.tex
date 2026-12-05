@@ -12,6 +12,12 @@ queries to an oracle standing for human judgment; and \citet{browncohen2026dqc} 
 transcript logarithmic in the input length is always enough and is sometimes needed. In all of these results it is
 the protocol, and not the judge's discretion, that fixes what gets checked: the disagreement is narrowed to one or a few
 claims via the debaters or random choice, which are then verified explicitly.
+\cnote{J8: Condon et al.\ (1995) predates ``the theory since then'', and the 2026 result holds for a stated class.
+Suggested: ``Condon et al. showed that a randomized verifier can check a suitably constructed debate by reading a
+constant number of bits. Brown-Cohen et al. gave protocols that use a constant number of queries to a human-judgment
+oracle under stated assumptions. A later result characterizes PSPACE/poly by logarithmic query complexity, with some
+functions requiring that many queries. These protocols specify how the verifier selects queries, and that selection
+can be adaptive. Here, a language-model judge chooses which factual claims to check.''}
 The guarantees also assume debaters that play well. A bounded honest
 debater can lose to a flawed argument if the flaw is sufficiently difficult to locate
 (the so-called ``obfuscated arguments'' tactic) \citep{barnes2020obfuscated}, a problem that
@@ -19,6 +25,8 @@ later protocols address under further assumptions \citep{browncohen2025prover}.
 Our experiment keeps the setting of a small verification budget, but following previous empirical work [cite] we do not
 enforce any particular structure with respect to the claims,
 and deviate from previous work by allowing the judge to freely choose what to verify.
+\cnote{J10: the gate restricts the choice: ``letting the judge choose what to verify, within a rule that stops it
+asking for the answer''.}
 
 \paragraph{Experiments with language models.}
 Early studies with human judges and one or two rounds of argument found no benefit from debate
@@ -26,25 +34,49 @@ Early studies with human judges and one or two rounds of argument found no benef
 which a single expert argues for an answer that is wrong half the time. This held for human debaters
 \citep{michael2023debate}, for language-model debaters \citep{khan2024debating} and across several kinds of task
 \citep{kenton2024scalable}, and training debaters by self-play raised judge accuracy further
-\citep{arnesen2024training}. Against simpler baselines the picture is less favourable: \citet{kenton2024scalable}
+\citep{arnesen2024training}.
+\cnote{J9: Kenton et al.\ found no significant effect of the number of turns, so do not credit debate length; scope
+Parrish et al.\ to one- and two-turn arguments.}
+Against simpler baselines the picture is less favourable: \citet{kenton2024scalable}
 found that on extractive reading tasks debate did not match a judge who is simply given the source text, the ordering we also
 see between our document and query conditions (Section~\ref{sec:world}).
+\cnote{J11: Kenton et al.'s with-text baseline has no debate, so the matching comparison is the document alone against
+the debate alone. Suggested: ``Kenton et al. found that judges given the article directly scored highest on their
+extractive tasks. We saw the same ordering descriptively: error was \errWorld\% with the document alone and
+\errKzero\% with debate alone (Table~\ref{tab:arms}, Appendix~\ref{app:stats}). Our selection procedure favoured
+questions answerable from the document.''}
 
 Several previous studies incorporating verification have used the QuALITY reading comprehension dataset [cite],
 with questions pertaining to a text accessible to the debaters but not the judge.
 Debaters choose quotations from the hidden text, and the interface
 certifies the ones that are genuine \citep{michael2023debate,khan2024debating}. Checking is therefore unlimited,
-directed by the debaters, and confined to whether a string appears in the source. Closer to our question,
+directed by the debaters, and confined to whether a string appears in the source.
+\cnote{J10: suggested: ``The interface automatically checked quotations supplied by debaters against the source text.
+Turn or quotation limits constrained how much text they could reveal, and judges could ask debaters for evidence in
+interactive settings. Here, judges chose claims to send to the oracle, subject to a rule designed to block requests
+for the answer.''}
+Closer to our question,
 \citet{elasky2026debate} report that on code and logic tasks debate helped a weaker judge only when the judge treated
-a critic's speech as claims to be checked, and that judges checked less once a critic was present. We are not aware
+a critic's speech as claims to be checked, and that judges checked less once a critic was present.
+\cnote{J13: Elasky et al.\ tie the benefit to two conditions (a critic that out-classifies the judge, and critic
+speeches treated as claims to verify) and confine the drop in checking to the two non-responder pairings.}
+We are not aware
 of a study that gives the judge a verification budget of its own and varies it.
+\cnote{J12: the project's own pilot did exactly this. Suggested: ``Apart from earlier phases of this project,
+including the public pilot that motivated our hypothesis, we are unaware of another empirical debate study that varied
+the number of source checks a judge could initiate.''}
 
 \paragraph{Why a little checking could mislead.}
-That limited verification need not help is known outside machine learning. 
+That limited verification need not help is known outside machine learning.
+\cnote{J13: ``has precedents outside machine learning''.}
 People choosing evidence to decide between two hypotheses tend to select data that cannot discriminate between them, and then base their judgment on it
 \citep{doherty1979pseudo}; language models acting as agents similarly propose tests that would confirm their current
 hypothesis rather than ones that could refute it \citep{jhaveri2026falsify}. In humans, attaching fact-check warnings
 to some false headlines raised belief in the false headlines left unmarked \citep{pennycook2020implied}. Language
 models, for their part, can be led to false conclusions by a selection of true statements \citep{hu2026lying},
 and can be distracted by the addition of irrelevant or inconclusive context [cite];
+\cnote{J13: state Jhaveri et al.'s task; Hu et al.\ (``Lying with Truths'', ACL 2026) fits, scoped to its multi-agent
+setting; Shi et al.\ (2023) for the irrelevant-context [cite]. Check each 2026 reference against its full text.}
 we observe this pattern in Section~\ref{sec:why}.
+\cnote{J4: Section~\ref{sec:why} is exploratory: ``an exploratory analysis in Section~\ref{sec:why} is consistent with
+this''.}

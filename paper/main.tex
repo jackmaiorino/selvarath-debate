@@ -28,6 +28,16 @@
 \definecolor{notegray}{gray}{0.42}
 \newcommand{\joey}[1]{{\color{red}#1}}
 \newcommand{\claude}[1]{{\color{blue}#1}}
+% Council markup (2026-12-05, review/council-20261205/): \cnew = agreed new text, \cdel = text it removes,
+% \cdelb = removed text that Joey had marked blue, \cnote = council note.
+\usepackage[normalem]{ulem}
+\definecolor{councilnew}{RGB}{0,135,60}
+\definecolor{councilnote}{RGB}{125,40,170}
+\definecolor{councildel}{gray}{0.5}
+\DeclareRobustCommand{\cnew}[1]{{\hypersetup{linkcolor=councilnew}\color{councilnew}#1}}
+\DeclareRobustCommand{\cdel}[1]{{\hypersetup{linkcolor=councildel}\color{councildel}\sout{#1}}}
+\DeclareRobustCommand{\cdelb}[1]{{\hypersetup{linkcolor=blue}\color{blue}\sout{#1}}}
+\DeclareRobustCommand{\cnote}[1]{{\hypersetup{linkcolor=councilnote}\color{councilnote}\sffamily\small [Council: #1]}}
 \newcommand{\ournote}[1]{{\color{orange!70!black}[Open: #1]}}
 \newcommand{\pp}{points}
 
@@ -41,7 +51,25 @@
 
 \begin{document}
 \maketitle
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\sffamily Council markup, 5 December 2026 (GPT-6.2
+Astra, GPT-6.2 Sol, Claude Fable 5.2 and Claude Opus 5.5 all signed it; Gemini 4 Neon sat round 1 only):
+\cnew{green: text the council agreed}; \cdel{struck: text it removes} (\cdelb{struck in blue} where Joey had marked
+it); {\color{councilnote}purple: council notes}; \joey{red: Joey's comments}, kept so each change can be matched to
+its comment. Our sections carry the agreed edits; Joey's sections carry notes only. Where the four seats split two
+against two, both options are shown as (a) and (b). Record: \texttt{paper/review/council-20261205/}.}}
+
+\medskip
 \joey{I think the gate is not really that important and would rather make a weaker claim without hedging than a stronger one with}
+\cnote{T1, partly agreed. The gate leaves the title but stays in the text, shortened (Sections~\ref{sec:oracle}
+and~\ref{sec:gate}, one clause in the abstract, one sentence in the limitations), because ``did not improve'' is
+itself a query result that the registered gate check covers. The title cannot say ``did not improve'' without
+qualification: with six queries pooled error was \dSixZero{} points lower than with none (95\% interval
+\dSixZeroLo{} lower to \dSixZeroHi{} higher), and the second council removed the same wording from a heading.
+Title options, each acceptable to all four seats: (a) ``Does limited judge-directed verification help AI debate
+judges?'' (preferred by Fable and Opus; it makes the weaker, unhedged claim asked for here); (b) ``AI debate judges
+made more errors on average with one fact check offered than with none or six'' (preferred by Astra and Sol; if
+chosen, the abstract's first result sentence says the fall by six came mostly from Haiku 4.5 and Qwen3.8); (c)
+``Average judge error in AI debate was not detectably lower with limited judge-directed verification''.}
 
 % Section files. Joey: abstract, introduction, background, discussion. Jack: methods, results, limits, appendix.
 \begin{abstract}
