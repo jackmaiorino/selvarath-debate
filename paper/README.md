@@ -127,6 +127,11 @@ Source: the final phase run root, `E:\finalphase-runs\final-phase-2026-10-03` (`
 - Consult 76 (session `01a1d4e7-8b94-7002-b30f-84521f820d4d`): check of those three changes. All confirmed, no
   manuscript repair required; two wording corrections to the record, applied and not reviewed again
   (`review/consult76_response.md`).
+- Third council (2026-12-05), on the co-author's markup of Section 3 (red comments, blue "sounds like an LLM"
+  spans), the new title and the new Sections 1, 2 and 5, at commit b913b6e: GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable
+  5.2 and Claude Opus 5.5 through five rounds and one debate track; Gemini 4 Neon in round 1 only (quota). All four
+  signed one change list, with three wordings left to the authors. Nothing is applied yet. Record in
+  `review/council-20261205/`: `final-change-list.md` first, then `synthesis.md`.
 - The review records are kept as the reviewers wrote them, with one change before publication: local absolute file
   paths were replaced by repository-relative ones. Reviewers' run logs are not committed.
 - The preregistration, amendments, code and run records that the reviews cite (`reports/final-phase-*`,

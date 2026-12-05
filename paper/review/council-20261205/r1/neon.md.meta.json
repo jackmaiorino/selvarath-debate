@@ -1,0 +1,16 @@
+{
+ "attempts": [
+  {
+   "cascade_id": "86a87cb7-34ba-4d82-ac46-f62cca45eceb",
+   "status": "CASCADE_RUN_STATUS_IDLE",
+   "timed_out": false,
+   "requested_model": "MODEL_PLACEHOLDER_M532",
+   "served_by": [
+    "Gemini 4 Neon (High) / gemini-4-neon"
+   ],
+   "tool_steps": [],
+   "errors": [],
+   "seat_label": "Gemini 4 Neon (High)"
+  }
+ ]
+}

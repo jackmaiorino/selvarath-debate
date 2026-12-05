@@ -1,0 +1,13 @@
+{
+ "seed": 20261205,
+ "labels": {
+  "sol": "A",
+  "neon": "B",
+  "fable": "C",
+  "opus": "D",
+  "astra": "E"
+ },
+ "absent_r2": [
+  "neon"
+ ]
+}
