@@ -13,8 +13,8 @@ such as a large codebase.
 One virtue of debate is that the correct answer can sometimes be deduced simply from the logical structure of the arguments,
 even without prior knowledge of their content [cite], so the existence of a knowledge asymmetry does not automatically imply the need
 for verification (indeed, we see from the low error rates at zero query budget that debate performs well even under these circumstances).
-\jack{we don't have a no-debate, no-document condition and Haiku was at \errHaikuKzero\%, so can't really say this.
-maybe just ``six of seven judges were under 3\% without queries''}
+\jack{astra and fable both flagged this: we don't have a no-debate, no-document condition (and Haiku was at
+\errHaikuKzero\%), so can't credit debate. maybe just ``six of seven judges were under 3\% without queries''}
 Still, there plainly exist arguments that genuinely turn on empirical facts, and if we would like debate oversight to extend to these cases as well,
 incorporating some form of verification seems unavoidable.
 
@@ -44,8 +44,8 @@ on balance, we might expect more powerful models to be able to better identify e
 
 Our conclusions are limited primarily by the low overall error rates of most of the judges, which reduce correspondingly the statistical power of the associated claims;
 particularly under the stricter query gate, the hypothesis ``limited verification is harmful'' does not cleanly separate from ``limited verification does not improve performance.''
-\jack{there's no ``stricter gate'' run. and the one-query rise was significant (corrected $p = \pHolmOne$), so it's
-low error limiting room to improve, not power}
+\jack{astra and fable both caught this: there's no ``stricter gate'' run, and the one-query rise was significant
+(corrected $p = \pHolmOne$), so it's low error limiting room to improve, not power}
 A harder benchmark retaining the desired characteristics -- genuine knowledge asymmetry, multi-step logical reasoning, defensible wrong answers, and dependence on irreducible facts -- would allow for a
 more conclusive investigation [mention Bayesian networks if Chatrik has a preprint].
 \jack{take the name out before we circulate. parens instead of dashes, and ``plausible wrong answers'' / ``facts found
