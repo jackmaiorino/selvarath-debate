@@ -2,14 +2,13 @@
 \section{Introduction}
 \label{sec:intro}
 
-\jack{Need to fill each [cite] and the bibliography, every citation prints as `?' right now.}
+\jack{need the [cite]s and bib filled in}
 
 The goal of the \emph{scalable oversight} agenda in AI safety is to develop protocols by which powerful,
 untrusted AIs can be effectively supervised by weaker, trusted systems (which might include both humans and AIs).
 One such proposed protocol is \emph{Debate} [cite], where two untrusted debaters each attempt to convince a trusted judge that their respective answer to some question is correct.
 Under idealized assumptions, the optimal strategy for each debater is to tell the truth [cite],
-\jack{The theory gives the honest side a winning strategy under idealized assumptions, not that both debaters' best
-move is telling the truth. I'd say it that way.}
+\jack{theory says honest wins under ideal assumptions, not that both should tell the truth}
 making debate valuable both during training as a means of incentivizing honesty [cite] and during inference as a check on untrusted outputs [cite].
 
 The relevant cases for scalable oversight are those where the debaters are more powerful than the judge, but this asymmetry can take multiple forms.
@@ -20,38 +19,26 @@ or more exotic ones (e.g. the setting of AIs undertaking novel scientific resear
 
 Khan \emph{et al.} [cite] study inference-time debate with knowledge asymmetry on a reading comprehension task [cite],
 where the asymmetry is induced by witholding the text from the judge.
-\jack{``withholding''}
+\jack{typo: withholding}
 Alone, this introduces a possible failure mode where the debaters simply contradict each other, and the judge has no reason to prefer one account to the other;
 as such, the debaters are given access to a tool allowing them to provide the judge with verified quotes from the text as evidence.
 Khan \emph{et al.} note that the relevant forms of evidence and corresponding tools will vary across settings,
 and posit that ``such tool-use capabilities will help judges to decide debates more quickly and accurately.''
-\jack{Quote checks out, but it's about debater tools, so the next sentence should say ``a judge-side version of this
-hypothesis''.}
+\jack{this quote is about debater tools, so ``a judge-side version of this hypothesis''}
 
 We investigate a version of this hypothesis, constructing debates over fictional worlds with the world descriptions hidden from the judge,
 and giving the judge (rather than the debaters) limited access to an oracle to verify specific factual claims.
 Modeling tool use of this sort as costly [cite], we assess judge performance as a function of query budget across multiple capability levels.
-\jack{We didn't price anything or vary capability. Maybe: ``Treating checks as scarce, we vary how many the judge may
-make (0, 1, 2 or 6), for seven language-model judges.''}
+\jack{we didn't price anything or vary capability. maybe ``we vary how many checks the judge may make (0, 1, 2 or 6)
+for seven judges''}
 The judge faces a pure decision problem, in which extra information cannot hurt a rational decision-maker.
-\jack{Only true in expectation, for an ideal judge that models the oracle right and can decline. The offer also
-changes the prompt and how much the judge writes, and zero-query comparisons cross the collection split. Maybe:
-``Because each debate is fixed before the judge acts and the judge may decline to check anything, an ideal Bayesian
-judge could not lower its expected accuracy by being offered checks [Good 1967]; any harm must come from how real
-judges choose and use checks, or from what else differed between conditions (Sections~\ref{sec:oracle}
-and~\ref{sec:analysis}).''}
+\jack{only true in expectation for an ideal judge. harm has to come from how real judges use checks, or from other
+differences between conditions}
 Surprisingly, we find that limited verification does not necessarily improve performance, and in fact may worsen it, especially given very few queries;
-\jack{Not really a surprise, the rise at one query was our preregistered prediction from the pilot. I'd say that and
-cite the pilot as where the prediction and hypothesis came from, not as evidence for the mechanism (its oracle channel
-had two bugs). Also worth giving the scale (7 judges, \nCounted{} questions), the numbers (\errKzero\% with no
-queries, \errKone\% with one, \errKsix\% with six), that six was about the same as none on average, the document
-comparison and the gate scope.}
+\jack{not a surprise, it was our preregistered prediction from the pilot (cite it for that only, its oracle had bugs).
+worth adding the scale and numbers (\errKzero\% none, \errKone\% one, \errKsix\% six)}
 judges sometimes selected true but irrelevant statements made by the dishonest debater for verification, and over-weighted the resulting confirmation.
-\jack{Section~\ref{sec:why} is exploratory and post hoc (\nExplRead{} of \nHarm{} harmful flips read, labelled by the
-oracle's own model, one of two patterns), and `irrelevant' and `over-weighted' aren't what it reports. Maybe: ``An
-exploratory reading of judges' explanations, designed after the results were known, suggests one recurring route: a
-judge checks a true fact the dishonest debater put forward and treats the confirmation as support for that debater's
-answer.''}
+\jack{that's exploratory, and it's not really ``irrelevant''/``over-weighted'': judges checked a true fact the
+dishonest debater raised and took the yes as support for its answer}
 Our results are relevant for any implementation of debate incorporating limited judge tool access.
-\jack{A bit broad. Maybe ``Our results bear on debate designs in which the judge directs a limited verification
-tool.''}
+\jack{bit broad, maybe ``designs where the judge directs a limited verification tool''}
