@@ -15,10 +15,21 @@ Member labels in rounds 2 to 5: A Sol, B Neon, C Fable, D Opus, E Astra (`roster
 | Sol | gpt-6.2-sol (log header) | xhigh R1-R2, high after | 9, 0, 11, 16 commands; web sources cited from R2 | revise 95 | revise 96 | revise 96 | no (II1, III2) | sign |
 | Fable | claude-fable-5-2 (transcript) | xhigh stated in brief | file reads; 3 WebFetch in R1 | revise 82 | revise 85 | approve 82 | sign | sign |
 | Opus | claude-opus-5-5 (transcript) | xhigh stated in brief | file reads; 6 WebFetch in R2 | revise 80 | revise 92 | approve 72 | no (J2) | sign |
-| Neon | Gemini 4 Neon (High) / gemini-4-neon (meta file) | High | none (pasted text) | revise 92 | absent | absent | absent | absent |
+| Neon | Gemini 4 Neon (High) / gemini-4-neon (meta file) | High | none (pasted text) | revise 92 | absent | absent | absent | absent; catch-up: sign 93 |
 
 Neon sat round 1 only: its round-1 call left Antigravity's weekly Gemini quota at 0% (reset 2026-12-09 04:41 UTC). Its
-round-1 position was cross-examined, anonymised, in round 2; findings of its that were refuted had no defender. Astra
+round-1 position was cross-examined, anonymised, in round 2; findings of its that were refuted had no defender.
+
+Catch-up (same day, once Antigravity showed the Gemini quota back at 100%): Neon received the final list, its own
+round-1 reply and the round-1 material (`r6-neon/brief.md`) and signed, confidence 93. One amendment, applied: C3
+says "flagged" for "rule-breaking" queries, matching 4.4, and closes Section 5 with the J15 sentence and the J18
+recommendation. It preferred (a) on D1, D2 and D3 with every other option acceptable, so each tie is now three
+against two (Fable, Opus and Neon against Astra and Sol: two families against one), and it would put Figure 3
+beside Figure 2 if space allows. Three points of its own (J4's second pattern, swapping 4.2 and 4.3, Haiku's rate
+in J14) are in the final list's Part E, not reviewed by the other four. A first call was cut off by Antigravity
+after about 191 KB of a 227 KB brief, before the list and the task; Neon answered it as a juror on the debate
+track instead: D1, the question title first and Member E's result-led title as the declarative alternative; D2,
+replace all of 4.4, with a text that matches the final 4.4 in substance (`r6-neon/neon-call1-truncated.md`). Astra
 and Sol share a family, as do Fable and Opus, so agreement within a pair counts for less than agreement across pairs.
 The R2 to R5 "revise" verdicts of Astra and Sol were about wording errors in the clerk's consolidated text, each with
 its fix; no seat objected to a decision.

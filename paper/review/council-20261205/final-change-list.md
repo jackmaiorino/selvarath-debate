@@ -1,8 +1,9 @@
 # Converged change list: the co-author's review and new sections (council, 2026-12-05)
 
 Signed by all four active seats in round 5: GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2 and Claude Opus 5.5. Gemini 4
-Neon sat round 1 only (Antigravity's weekly Gemini quota ran out after it). Three choices split two seats against two,
-with every option acceptable to all four; they are in Part D. How the list was reached: `synthesis.md`.
+Neon sat round 1, then, after its quota reset, signed this list in a catch-up round the same day, with one amendment
+(C3, applied) and votes on the ties; its three other points are in Part E. Three choices split the four seats
+two against two, with every option acceptable to all five; they are in Part D, with Neon's votes. How the list was reached: `synthesis.md`.
 
 Reviewed: commit b913b6e (the co-author's `main`). Mark ids are the co-author's: red comments R1 to R22 (Section 3)
 and T1 (under the title); blue "sounds like an LLM" spans B1 to B7. No number changes; every figure below is a frozen
@@ -272,40 +273,51 @@ macro value or a count in the supplement.
   would give a sharper test. We used one debater pairing, and each debate was written once, under a warning that claims
   might be checked, and reused at every budget, so we measured neither any deterrent effect of the warning nor how
   debaters would adapt to a budget, and the results say little about debaters trained against such a judge. By the
-  registered worst-case check, the four query findings it tested are not robust to the rule-breaking queries the gate
+  registered worst-case check, the four query findings it tested are not robust to the flagged queries the gate
   admitted (Section 4.4), and the conditions without queries were collected about a day before most query sessions
   (Section 3.4). Models supplied the benchmark, answer keys, oracle answers, audits and labels, with no human labels,
   and several played more than one part (Claude Fable 5.1 wrote half the worlds and was the dishonest debater; Claude
   Opus 5.5 was a judge, the oracle, the gate auditor and the labeller of explanations), so shared errors among related
-  models cannot be separated from the effects we report. Appendix I gives the full list." Then the J15 sentence.
+  models cannot be separated from the effects we report. Appendix I gives the full list." Then close the section with a short paragraph holding the J15 sentence and the
+  J18 recommendation. (Both changes are Neon's catch-up amendment: "flagged" matches 4.4, and the list had put the
+  J15 sentence alone after the paragraph.)
 
 ## D. Decisions for the two authors
 
-- **D1. Title** (two against two; all four accept all three):
-  (a) "Does limited judge-directed verification help AI debate judges?" (Fable, Opus). Makes no claim, so it is the
+- **D1. Title** (two against two among the four; Neon prefers (a); all five accept all three):
+  (a) "Does limited judge-directed verification help AI debate judges?" (Fable, Opus, Neon). Makes no claim, so it is the
   weaker unhedged framing T1 asks for.
   (b) "AI debate judges made more errors on average with one fact check offered than with none or six" (Astra; Sol's
   variant: "Higher average judge error with one fact check offered than with zero or six in AI debate"). States the
   registered result. If chosen, the abstract's first results sentence says that Haiku 4.5 and Qwen3.8 supply 0.79 of
   the 0.82-point fall and that four of seven judges ended above their no-query level at six.
   (c) "Average judge error in AI debate was not detectably lower with limited judge-directed verification".
-- **D2. Methods opening** (two against two; both acceptable to all):
+- **D2. Methods opening** (two against two among the four; Neon prefers (a); both acceptable to all five):
   (a) "We test whether letting a judge check a few facts helps or hurts when it cannot see the evidence and must choose
-  between the answers of an honest and a dishonest debater (Figure 1)." (Fable, Opus)
+  between the answers of an honest and a dishonest debater (Figure 1)." (Fable, Opus, Neon)
   (b) "Does offering a few fact checks change judge error in debates about a document the judge cannot see? One
   debater defended the correct answer and the other knowingly defended a wrong answer. Figure 1 shows the setup."
   (Astra, Sol)
-- **D3. R9 flag sentence** (two against two; both acceptable to all):
+- **D3. R9 flag sentence** (two against two among the four; Neon prefers (a); both acceptable to all five):
   (a) "Validators also flagged questions where another reading of the document could reverse the answer. A flag did
   not exclude a question, because the check flags many interpretive questions and filtering on it would have favoured
   lookup questions; 262 of the 1,068 analysed questions drew one in at least two of the four responses (Section 4.6)."
-  (Fable, Opus; answers the co-author's "not merely trivia" point, and the reason is in the design record.)
+  (Fable, Opus, Neon; answers the co-author's "not merely trivia" point, and the reason is in the design record.)
   (b) Keep the existing flag sentence. (Astra, Sol)
 - **D4.** Figure 3 placement: Fable and Opus see no need to move it now that 4.1 states the six-of-seven result; Astra
-  would put it beside Figure 2 if space allows.
+  and Neon would put it beside Figure 2 if space allows (Neon: keeping it in 4.3 is acceptable).
 - **D5.** The pilot: cite it in Sections 1 and 2 as the source of the prediction, and say once that the registered
   0.77 points is far below the pilot's headline 7.2 (a 70B judge, one and two queries averaged; about half traced to
   harness bugs), and that the phases are not like-for-like (Appendix H).
 - **D6.** Check each 2026 reference against its full text before circulation (Sol read the Elasky and Brown-Cohen full
   texts and the Jhaveri and Hu abstracts).
 - **D7.** Cite the Bayesian-network preprint only if it is public by submission.
+
+## E. Neon's catch-up points (not reviewed by the other four)
+
+- **J4.** Name both recurring patterns from Section 4.5, not only the true-fact route: in the other, a loosely worded
+  check of the honest debater's point draws a literal NO or NOT ADDRESSED and the judge takes it as a refutation (NO
+  alone nets +26 of the +115 net harmful flips; Appendix E's harmful-flip table). The two routes point to different
+  remedies: adversarial distraction against oracle interface design.
+- **4.2 and 4.3.** Swap them, so the per-judge results follow the pooled test (an author decision; see D4).
+- **J14.** Give Haiku 4.5's 21.21% beside the six judges under 3%.
