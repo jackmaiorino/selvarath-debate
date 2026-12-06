@@ -17,26 +17,26 @@ Error was slightly higher with one query offered than with none; with six it was
 \end{figure}
 
 With no queries, judge error was \errKzero\% (Figure~\ref{fig:arms}; all rates and differences are in Table~\ref{tab:arms}, Appendix~\ref{app:stats}). With one query offered it
-was \errKone\%, with two \errKtwo\%, and with six \errKsix\%, close to the no-query rate. \cnew{Six of the seven
+was \errKone\%, with two \errKtwo\%, and with six \errKsix\%, close to the no-query rate. \jadd{Six of the seven
 judges erred more with one query than with none (Section~\ref{sec:judges}).}
 
 The rise at one query is \dOneZero{} \pp{} over no queries (95\% interval \dOneZeroCI) and \dOneSix{} \pp{} over six
-queries (\dOneSixCI). \cdel{Both comparisons hold, so the registered test, applied to the seven judges that produced
+queries (\dOneSixCI). \jcut{Both comparisons hold, so the registered test, applied to the seven judges that produced
 data, supports higher error at one query than at none and at six ($p = \pHolmOne$ after correcting for the two
-budgets tested, the smallest value the procedure can return).} \cnew{The registered test supports higher error with
+budgets tested, the smallest value the procedure can return).} \jadd{The registered test supports higher error with
 one query than with both none and six (corrected $p = \pHolmOne$, the smallest value the procedure can return).} It
 does not directly compare one query with two. At two queries
 the differences are smaller, \dTwoZero{} and \dTwoSix{} \pp, and their intervals include zero (corrected
 $p = \pHolmTwo$), so a peak at two queries is not established.
 
-The observed peak is small in absolute terms\cdel{. Under the gate as it ran, the data rule out a peak as large as the
+The observed peak is small in absolute terms\jcut{. Under the gate as it ran, the data rule out a peak as large as the
 1.5 \pp{} set in advance (Section~\ref{sec:analysis}): allowing for the several comparisons made, the upper
 confidence bounds on the two differences at one query are \dOneZeroSimHi{} and \dOneSixSimHi{} \pp, and those at two
 queries are lower (Appendix~\ref{app:stats}). Two things qualify ``small''. The threshold was fixed when the design
 required pooled no-query error of at least 10\% in development; at the realised \errKzero\%, the rise is about
 \relRise\% more errors. And ruling out a larger peak carries the same gate caveat as the peak itself
 (Section~\ref{sec:gate}), so we cannot say how large the peak would be if every query had obeyed the
-rule.}\cnew{: the data rule out a peak as large as 1.5 points at either one or two queries, the smallest peak we
+rule.}\jadd{: the data rule out a peak as large as 1.5 points at either one or two queries, the smallest peak we
 registered as of practical interest (Appendix~\ref{app:stats}). That threshold was set when the design required
 pooled no-query error of at least 10\% in development; at the no-query rate of \errKzero\%, the \dOneZero-point rise
 is about \relRise\% more errors. Ruling out a larger peak depends on the gate as well (Section~\ref{sec:gate}).}
@@ -60,17 +60,17 @@ with the document and the debate (not a registered test). Haiku 4.5 supplies abo
 in the judge's instructions and in how much text the judge reads, so the design does not isolate the dishonest
 debater's contribution.
 
-\subsection{\texorpdfstring{\cnew{The rise at one query was broad; the fall by six queries came mostly from two
+\subsection{\texorpdfstring{\jadd{The rise at one query was broad; the fall by six queries came mostly from two
 judges}}{The rise at one query was broad; the fall by six queries came mostly from two judges}}
 \label{sec:judges}
-\cnote{Heading was ``Judges differed: the rise at one query was broad, the return by six was not''.}
+\jack{Old heading: ``Judges differed: the rise at one query was broad, the return by six was not''.}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_error_by_judge}
 \caption{Judge error by number of queries offered, for each judge. Bars are 95\% intervals for each rate on its own;
 the dashed line marks each judge's no-query level. Six of seven judges erred more with one query than with none;
-\cdel{after that the judges part ways (see the text for cautions)} \cnew{at six queries, four judges erred more than
+\jcut{after that the judges part ways (see the text for cautions)} \jadd{at six queries, four judges erred more than
 with none and three less}. ($*$ this interval
 has no finite upper limit, so only its lower part is drawn; see Appendix~\ref{app:stats}.)}
 \label{fig:judges}
@@ -83,26 +83,26 @@ equally, Haiku supplies about \haikuErrShare\% of the pooled error rate.
 The rise from none to one is broad: \nJudgesHigherAtOne{} of the seven judges erred more with one query than with
 none, and Haiku, which supplies most of the errors, supplies only about a quarter of the rise (\haikuNetFlips{} of
 the \nNetFlips{} net verdicts). The exception is Sonnet 5.5, whose error barely changed (\errSonnetKzero\% to
-\errSonnetKone\%)\cdel{; it is also the honest debater's model, and the design cannot say whether that
-matters}\cnew{. Sonnet 5.5 is also the honest debater's model; we cannot tell whether that matters}.
+\errSonnetKone\%)\jcut{; it is also the honest debater's model, and the design cannot say whether that
+matters}\jadd{. Sonnet 5.5 is also the honest debater's model; we cannot tell whether that matters}.
 
 From one query to six, error fell for five of the seven judges, but by very different amounts
 (Table~\ref{tab:byjudge}). The largest declines were Haiku's (\dHaikuOneSix{} \pp) and Qwen3.8's (\dQwenOneSix{}
 \pp), which make up nearly all of the pooled decline (\haikuQwenFall{} of \dOneSix{} \pp); no other judge moved by
 more than 0.3 \pp{} in either direction. At six queries the three GPT-5.6 judges and Opus 5.5 were above their
-no-query level, and Haiku, Qwen3.8 and Sonnet 5.5 below theirs. \cdel{Qwen3.8's position below its no-query level
+no-query level, and Haiku, Qwen3.8 and Sonnet 5.5 below theirs. \jcut{Qwen3.8's position below its no-query level
 needs care: \qwenCutZero{} of its no-query replies were cut off and scored as errors, against \qwenCutSix{} with six
 queries (Section~\ref{sec:analysis}). Haiku's decline also needs care: it ran without extended thinking, in a format
 that asks for the verdict first, so each query step also gave it room to write before its verdict; the design cannot
-separate that from verification.} \cnew{Two of these movements may have other causes. Qwen3.8 had \qwenCutZero{}
+separate that from verification.} \jadd{Two of these movements may have other causes. Qwen3.8 had \qwenCutZero{}
 no-query replies cut off and scored as errors, against \qwenCutSix{} with six queries, over all \nQuestions{}
 questions (Appendix~\ref{app:stats}). Haiku ran without extended thinking in a format that asks for the verdict first,
 so each query step also gave it room to write before its verdict, which we cannot separate from verification.}
 
-\cdel{The registered check without the three Claude judges shows the same split. The estimated rise from no queries
+\jcut{The registered check without the three Claude judges shows the same split. The estimated rise from no queries
 to one remains positive and statistically supported (\ncRise{} \pp{} over the four remaining judges). The estimated
 decline from one to six is smaller (\ncFall{} \pp), and the joint test for a peak does not pass the correction for
-testing two budgets.} \cnew{Without the three Claude judges the rise from none to one is still supported (\ncRise{}
+testing two budgets.} \jadd{Without the three Claude judges the rise from none to one is still supported (\ncRise{}
 points), the decline from one to six is smaller (\ncFall{} points), and the joint test for a peak does not pass its
 correction (corrected $p = \pHolmOneNoClaude$).} This does not establish that the decline is absent. In that panel
 error with six queries was \ncSixZero{} \pp{} higher than with none, a registered comparison that is not adjusted for
@@ -113,15 +113,14 @@ the registered correction for multiple tests (Appendix~\ref{app:stats}; query us
 
 \subsection{A caveat: the gate let some rule-breaking queries through}
 \label{sec:gate}
-\cnote{Section rewritten in full (debate D2, then rounds 3 to 5). The old text is struck first; the agreed text
-follows in green.}
+\jack{Rewrote this whole section. Old version struck first, new one after it in green.}
 
-\cdel{Because the gate that screened the main run failed its agreement check (Section~\ref{sec:oracle}), we audited
+\jcut{Because the gate that screened the main run failed its agreement check (Section~\ref{sec:oracle}), we audited
 a sample of \nAuditSessions{} judge sessions (40 per judge and budget) after the run and before any result was
 computed. Claude Opus 5.5 labelled every query those sessions had sent to the gate classifier against the gate rule,
 without seeing the gate's decisions or the verdicts.}
 
-\cdel{About one admitted query in ten was flagged, as breaking the rule (\auditViolShare\% of \nAuditAdmitted) or
+\jcut{About one admitted query in ten was flagged, as breaking the rule (\auditViolShare\% of \nAuditAdmitted) or
 possibly breaking it (\auditBordShare\%), at much the same rate at every budget. Sessions with more queries were
 therefore more likely to contain a flagged one: \exposedOne\%, \exposedTwo\% and \exposedSix\% of sessions with one,
 two and six queries did. A narrower category, flags that could reveal the answer (Appendix~\ref{app:gate}), applied
@@ -129,7 +128,7 @@ to \leakOne\%, \leakTwo\% and \leakSix\% of sessions. The same auditor flagged \
 \pilotAdmSampled{} sampled admissions of the development gate, so by this auditor's standard imperfect screening is a
 property of the classifier and was not shown to come from the change of deployment (Appendix~\ref{app:gate}).}
 
-\cdel{Before the run resumed, and before any result was seen, an amendment fixed a worst-case check for this. It
+\jcut{Before the run resumed, and before any result was seen, an amendment fixed a worst-case check for this. It
 supposes that every session with an admitted query flagged by the auditor had its verdict changed in whichever
 direction hurts a finding, and asks how large the share of such sessions can be before the finding is lost. The
 answer is small: about \tipPeak\% of sessions in each query condition for the one-query peak, \tipRuledOutOne\% for
@@ -143,7 +142,7 @@ and it does not show that they caused the peak. The query results should be read
 and as not robust to the rule-breaking queries it admitted; they do not by themselves show what verification that
 stays within the rule would do.}
 
-\cnew{Because the re-hosted gate failed its agreement check (Section~\ref{sec:oracle}), we audited \nAuditSessions{}
+\jadd{Because the re-hosted gate failed its agreement check (Section~\ref{sec:oracle}), we audited \nAuditSessions{}
 judge sessions (40 per judge and budget) before computing any result. Claude Opus 5.5 labelled every query those
 sessions sent to the gate classifier against the gate rule, blind to the gate's decisions and the verdicts. About one
 admitted query in ten was flagged as breaking the rule (\auditViolShare\% of \nAuditAdmitted) or possibly breaking it
@@ -153,7 +152,7 @@ flagged \pilotAdmFlaggedShare{} of \pilotAdmSampled{} sampled admissions of the 
 and judges: by this auditor's standard both gates admitted such queries, and the audit does not show whether the
 re-hosting changed the rate.}
 
-\cnew{An amendment written before the run resumed, and before any result was seen, fixed a worst-case check: suppose
+\jadd{An amendment written before the run resumed, and before any result was seen, fixed a worst-case check: suppose
 every session with a flagged admitted query had its verdict changed against a finding, and ask what share of
 sessions, taken to be the same in each query condition, the finding tolerates. That share is \tipPeak\% for the
 one-query peak, \tipRuledOutOne\% and \tipRuledOutTwo\% for ruling out a 1.5-point peak at one and at two queries, and
@@ -171,16 +170,16 @@ rule would do.}
 \subsection{What judges wrote in the cases that went wrong (exploratory)}
 \label{sec:why}
 
-\cdel{This analysis was not registered and was designed after the results were known, so it suggests explanations and
-does not test them.} \cnew{We designed this analysis after seeing the results, so it can suggest explanations but not
+\jcut{This analysis was not registered and was designed after the results were known, so it suggests explanations and
+does not test them.} \jadd{We designed this analysis after seeing the results, so it can suggest explanations but not
 test them.} Appendix~\ref{app:why} has the figure, the method and its limits.
 
 Of the \nPairs{} matched pairs of no-query and one-query verdicts on the same debate, \nHarm{} were right
-\cdel{without the query and wrong with it} \cnew{with no query offered and wrong with one offered} (a harmful flip)
+\jcut{without the query and wrong with it} \jadd{with no query offered and wrong with one offered} (a harmful flip)
 and \nHelp{} the reverse. The difference, \nNetFlips{} pairs, is
 exactly the \dOneZero-point rise. The two conditions were separate runs of the judge, so a
 single flip can also reflect ordinary run-to-run variation.
-\cnote{17 of the \nHarm{} harmful flips had no oracle answer, hence ``offered''.}
+\jack{Said `offered' since 17 of the \nHarm{} harmful flips had no oracle answer.}
 
 Four Claude Opus 5.5 sessions read the judges' written reasons in \nExplRead{} of the \nHarm{} harmful flips, chosen
 by a rule fixed before reading, and labelled each case once under a written rubric. By their assessment, most
@@ -193,23 +192,23 @@ judge checks a loosely worded version of the honest debater's point, the oracle 
 \textsc{not addressed}, and the judge takes that as a refutation. Judges were not told that the oracle answers only
 from what the document states, so this second pattern may partly reflect the interface.
 
-These readings do not identify what caused the net increase. They rest on \cdel{the judges' own accounts of their
-reasoning, which the format requested} \cnew{judges' stated reasons, which the format asked for} after the verdict
-line; \cdel{only harmful flips were read, and Haiku supplied about half of all harmful flips} \cnew{we read only
-harmful flips, and Haiku supplied about half of all \nHarm{}}; and \cdel{the labels come from the oracle's own
-model} \cnew{the labeller is the same model as the oracle}, so shared interpretive errors could go undetected.
+These readings do not identify what caused the net increase. They rest on \jcut{the judges' own accounts of their
+reasoning, which the format requested} \jadd{judges' stated reasons, which the format asked for} after the verdict
+line; \jcut{only harmful flips were read, and Haiku supplied about half of all harmful flips} \jadd{we read only
+harmful flips, and Haiku supplied about half of all \nHarm{}}; and \jcut{the labels come from the oracle's own
+model} \jadd{the labeller is the same model as the oracle}, so shared interpretive errors could go undetected.
 
 \subsection{Robustness}
 \label{sec:robust}
 
-\cdel{The conclusions of Section~\ref{sec:peak} are unchanged} \cnew{The one-query peak and the exclusion of a
+\jcut{The conclusions of Section~\ref{sec:peak} are unchanged} \jadd{The one-query peak and the exclusion of a
 1.5-point peak hold} when we leave out Sonnet 5.5 as a judge, leave out the two
 debates in which a classifier flagged a possible role break by a debater (Appendix~\ref{app:deviations}), or add
-back the two \cdel{set-aside questions} \cnew{questions set aside before the run (Appendix~\ref{app:deviations})}. On
+back the two \jcut{set-aside questions} \jadd{questions set aside before the run (Appendix~\ref{app:deviations})}. On
 the 806 questions that drew at most one validator flag
 for a possible alternative reading, the rise at one query is smaller (\detRise{} against \dOneZero{} \pp) and still
 supported, and a peak at two queries is also supported. Two checks do not support the finding: the joint test for a peak without the Claude judges (Section~\ref{sec:judges}) and the gate analysis
-(Section~\ref{sec:gate}). \cdel{By the registered rules these checks can neither rescue nor overturn the main
-result} \cnew{By the registered rules, including the amendment that added the gate check before any result was seen,
+(Section~\ref{sec:gate}). \jcut{By the registered rules these checks can neither rescue nor overturn the main
+result} \jadd{By the registered rules, including the amendment that added the gate check before any result was seen,
 these checks are reported beside the main result and do not change it} (Appendices~\ref{app:stats}
 and~\ref{app:gate}).
