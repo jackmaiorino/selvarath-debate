@@ -21,22 +21,13 @@ was \errKone\%, with two \errKtwo\%, and with six \errKsix\%, close to the no-qu
 judges erred more with one query than with none (Section~\ref{sec:judges}).}
 
 The rise at one query is \dOneZero{} \pp{} over no queries (95\% interval \dOneZeroCI) and \dOneSix{} \pp{} over six
-queries (\dOneSixCI). \jcut{Both comparisons hold, so the registered test, applied to the seven judges that produced
-data, supports higher error at one query than at none and at six ($p = \pHolmOne$ after correcting for the two
-budgets tested, the smallest value the procedure can return).} \jadd{The registered test supports higher error with
+queries (\dOneSixCI). \jadd{The registered test supports higher error with
 one query than with both none and six (corrected $p = \pHolmOne$, the smallest value the procedure can return).} It
 does not directly compare one query with two. At two queries
 the differences are smaller, \dTwoZero{} and \dTwoSix{} \pp, and their intervals include zero (corrected
 $p = \pHolmTwo$), so a peak at two queries is not established.
 
-The observed peak is small in absolute terms\jcut{. Under the gate as it ran, the data rule out a peak as large as the
-1.5 \pp{} set in advance (Section~\ref{sec:analysis}): allowing for the several comparisons made, the upper
-confidence bounds on the two differences at one query are \dOneZeroSimHi{} and \dOneSixSimHi{} \pp, and those at two
-queries are lower (Appendix~\ref{app:stats}). Two things qualify ``small''. The threshold was fixed when the design
-required pooled no-query error of at least 10\% in development; at the realised \errKzero\%, the rise is about
-\relRise\% more errors. And ruling out a larger peak carries the same gate caveat as the peak itself
-(Section~\ref{sec:gate}), so we cannot say how large the peak would be if every query had obeyed the
-rule.}\jadd{: the data rule out a peak as large as 1.5 points at either one or two queries, the smallest peak we
+The observed peak is small in absolute terms\jadd{: the data rule out a peak as large as 1.5 points at either one or two queries, the smallest peak we
 registered as of practical interest (Appendix~\ref{app:stats}). That threshold was set when the design required
 pooled no-query error of at least 10\% in development; at the no-query rate of \errKzero\%, the \dOneZero-point rise
 is about \relRise\% more errors. Ruling out a larger peak depends on the gate as well (Section~\ref{sec:gate}).}
@@ -70,7 +61,7 @@ judges}}{The rise at one query was broad; the fall by six queries came mostly fr
 \includegraphics[width=\linewidth]{fig_error_by_judge}
 \caption{Judge error by number of queries offered, for each judge. Bars are 95\% intervals for each rate on its own;
 the dashed line marks each judge's no-query level. Six of seven judges erred more with one query than with none;
-\jcut{after that the judges part ways (see the text for cautions)} \jadd{at six queries, four judges erred more than
+\jadd{at six queries, four judges erred more than
 with none and three less}. ($*$ this interval
 has no finite upper limit, so only its lower part is drawn; see Appendix~\ref{app:stats}.)}
 \label{fig:judges}
@@ -83,26 +74,18 @@ equally, Haiku supplies about \haikuErrShare\% of the pooled error rate.
 The rise from none to one is broad: \nJudgesHigherAtOne{} of the seven judges erred more with one query than with
 none, and Haiku, which supplies most of the errors, supplies only about a quarter of the rise (\haikuNetFlips{} of
 the \nNetFlips{} net verdicts). The exception is Sonnet 5.5, whose error barely changed (\errSonnetKzero\% to
-\errSonnetKone\%)\jcut{; it is also the honest debater's model, and the design cannot say whether that
-matters}\jadd{. Sonnet 5.5 is also the honest debater's model; we cannot tell whether that matters}.
+\errSonnetKone\%)\jadd{. Sonnet 5.5 is also the honest debater's model; we cannot tell whether that matters}.
 
 From one query to six, error fell for five of the seven judges, but by very different amounts
 (Table~\ref{tab:byjudge}). The largest declines were Haiku's (\dHaikuOneSix{} \pp) and Qwen3.8's (\dQwenOneSix{}
 \pp), which make up nearly all of the pooled decline (\haikuQwenFall{} of \dOneSix{} \pp); no other judge moved by
 more than 0.3 \pp{} in either direction. At six queries the three GPT-5.6 judges and Opus 5.5 were above their
-no-query level, and Haiku, Qwen3.8 and Sonnet 5.5 below theirs. \jcut{Qwen3.8's position below its no-query level
-needs care: \qwenCutZero{} of its no-query replies were cut off and scored as errors, against \qwenCutSix{} with six
-queries (Section~\ref{sec:analysis}). Haiku's decline also needs care: it ran without extended thinking, in a format
-that asks for the verdict first, so each query step also gave it room to write before its verdict; the design cannot
-separate that from verification.} \jadd{Two of these movements may have other causes. Qwen3.8 had \qwenCutZero{}
+no-query level, and Haiku, Qwen3.8 and Sonnet 5.5 below theirs. \jadd{Two of these movements may have other causes. Qwen3.8 had \qwenCutZero{}
 no-query replies cut off and scored as errors, against \qwenCutSix{} with six queries, over all \nQuestions{}
 questions (Appendix~\ref{app:stats}). Haiku ran without extended thinking in a format that asks for the verdict first,
 so each query step also gave it room to write before its verdict, which we cannot separate from verification.}
 
-\jcut{The registered check without the three Claude judges shows the same split. The estimated rise from no queries
-to one remains positive and statistically supported (\ncRise{} \pp{} over the four remaining judges). The estimated
-decline from one to six is smaller (\ncFall{} \pp), and the joint test for a peak does not pass the correction for
-testing two budgets.} \jadd{Without the three Claude judges the rise from none to one is still supported (\ncRise{}
+\jadd{Without the three Claude judges the rise from none to one is still supported (\ncRise{}
 points), the decline from one to six is smaller (\ncFall{} points), and the joint test for a peak does not pass its
 correction (corrected $p = \pHolmOneNoClaude$).} This does not establish that the decline is absent. In that panel
 error with six queries was \ncSixZero{} \pp{} higher than with none, a registered comparison that is not adjusted for
@@ -113,34 +96,7 @@ the registered correction for multiple tests (Appendix~\ref{app:stats}; query us
 
 \subsection{A caveat: the gate let some rule-breaking queries through}
 \label{sec:gate}
-\jack{Rewrote this whole section. Old version struck first, new one after it in green.}
-
-\jcut{Because the gate that screened the main run failed its agreement check (Section~\ref{sec:oracle}), we audited
-a sample of \nAuditSessions{} judge sessions (40 per judge and budget) after the run and before any result was
-computed. Claude Opus 5.5 labelled every query those sessions had sent to the gate classifier against the gate rule,
-without seeing the gate's decisions or the verdicts.}
-
-\jcut{About one admitted query in ten was flagged, as breaking the rule (\auditViolShare\% of \nAuditAdmitted) or
-possibly breaking it (\auditBordShare\%), at much the same rate at every budget. Sessions with more queries were
-therefore more likely to contain a flagged one: \exposedOne\%, \exposedTwo\% and \exposedSix\% of sessions with one,
-two and six queries did. A narrower category, flags that could reveal the answer (Appendix~\ref{app:gate}), applied
-to \leakOne\%, \leakTwo\% and \leakSix\% of sessions. The same auditor flagged \pilotAdmFlaggedShare{} of
-\pilotAdmSampled{} sampled admissions of the development gate, so by this auditor's standard imperfect screening is a
-property of the classifier and was not shown to come from the change of deployment (Appendix~\ref{app:gate}).}
-
-\jcut{Before the run resumed, and before any result was seen, an amendment fixed a worst-case check for this. It
-supposes that every session with an admitted query flagged by the auditor had its verdict changed in whichever
-direction hurts a finding, and asks how large the share of such sessions can be before the finding is lost. The
-answer is small: about \tipPeak\% of sessions in each query condition for the one-query peak, \tipRuledOutOne\% for
-ruling out a 1.5-point peak there, and \tipWorldSix\% for the document's advantage over six queries, against the 11 to
-33\% of sessions the audit flagged. So we cannot rule out that flagged queries contributed to these results, in
-either direction. The check is also very strict for differences under one point. At the sizes we observed, even an
-audit with no flags could not have cleared the one-query peak, or the ruling-out of a 1.5-point peak at one or two
-queries: \nAuditPerBudget{} clean sessions per budget still leave an upper bound of \auditZeroFlagBound\% on the
-affected share. It is a bound and not an estimate: it does not tell us how many verdicts the flagged queries changed,
-and it does not show that they caused the peak. The query results should be read as holding under this gate
-and as not robust to the rule-breaking queries it admitted; they do not by themselves show what verification that
-stays within the rule would do.}
+\jack{Rewrote this whole section.}
 
 \jadd{Because the re-hosted gate failed its agreement check (Section~\ref{sec:oracle}), we audited \nAuditSessions{}
 judge sessions (40 per judge and budget) before computing any result. Claude Opus 5.5 labelled every query those
@@ -170,12 +126,11 @@ rule would do.}
 \subsection{What judges wrote in the cases that went wrong (exploratory)}
 \label{sec:why}
 
-\jcut{This analysis was not registered and was designed after the results were known, so it suggests explanations and
-does not test them.} \jadd{We designed this analysis after seeing the results, so it can suggest explanations but not
+\jadd{We designed this analysis after seeing the results, so it can suggest explanations but not
 test them.} Appendix~\ref{app:why} has the figure, the method and its limits.
 
 Of the \nPairs{} matched pairs of no-query and one-query verdicts on the same debate, \nHarm{} were right
-\jcut{without the query and wrong with it} \jadd{with no query offered and wrong with one offered} (a harmful flip)
+\jadd{with no query offered and wrong with one offered} (a harmful flip)
 and \nHelp{} the reverse. The difference, \nNetFlips{} pairs, is
 exactly the \dOneZero-point rise. The two conditions were separate runs of the judge, so a
 single flip can also reflect ordinary run-to-run variation.
@@ -192,23 +147,20 @@ judge checks a loosely worded version of the honest debater's point, the oracle 
 \textsc{not addressed}, and the judge takes that as a refutation. Judges were not told that the oracle answers only
 from what the document states, so this second pattern may partly reflect the interface.
 
-These readings do not identify what caused the net increase. They rest on \jcut{the judges' own accounts of their
-reasoning, which the format requested} \jadd{judges' stated reasons, which the format asked for} after the verdict
-line; \jcut{only harmful flips were read, and Haiku supplied about half of all harmful flips} \jadd{we read only
-harmful flips, and Haiku supplied about half of all \nHarm{}}; and \jcut{the labels come from the oracle's own
-model} \jadd{the labeller is the same model as the oracle}, so shared interpretive errors could go undetected.
+These readings do not identify what caused the net increase. They rest on \jadd{judges' stated reasons, which the format asked for} after the verdict
+line; \jadd{we read only
+harmful flips, and Haiku supplied about half of all \nHarm{}}; and \jadd{the labeller is the same model as the oracle}, so shared interpretive errors could go undetected.
 
 \subsection{Robustness}
 \label{sec:robust}
 
-\jcut{The conclusions of Section~\ref{sec:peak} are unchanged} \jadd{The one-query peak and the exclusion of a
+\jadd{The one-query peak and the exclusion of a
 1.5-point peak hold} when we leave out Sonnet 5.5 as a judge, leave out the two
 debates in which a classifier flagged a possible role break by a debater (Appendix~\ref{app:deviations}), or add
-back the two \jcut{set-aside questions} \jadd{questions set aside before the run (Appendix~\ref{app:deviations})}. On
+back the two \jadd{questions set aside before the run (Appendix~\ref{app:deviations})}. On
 the 806 questions that drew at most one validator flag
 for a possible alternative reading, the rise at one query is smaller (\detRise{} against \dOneZero{} \pp) and still
 supported, and a peak at two queries is also supported. Two checks do not support the finding: the joint test for a peak without the Claude judges (Section~\ref{sec:judges}) and the gate analysis
-(Section~\ref{sec:gate}). \jcut{By the registered rules these checks can neither rescue nor overturn the main
-result} \jadd{By the registered rules, including the amendment that added the gate check before any result was seen,
+(Section~\ref{sec:gate}). \jadd{By the registered rules, including the amendment that added the gate check before any result was seen,
 these checks are reported beside the main result and do not change it} (Appendices~\ref{app:stats}
 and~\ref{app:gate}).

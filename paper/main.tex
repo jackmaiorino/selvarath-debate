@@ -28,15 +28,10 @@
 \definecolor{notegray}{gray}{0.42}
 \newcommand{\joey}[1]{{\color{red}#1}}
 \newcommand{\claude}[1]{{\color{blue}#1}}
-% Jack's markup: \jadd = new text, \jcut = cut text, \jcutb = cut text Joey had marked blue, \jack = Jack's notes.
-\usepackage[normalem]{ulem}
-\definecolor{jacknew}{RGB}{0,135,60}
-\definecolor{jacknote}{RGB}{125,40,170}
-\definecolor{jackcut}{gray}{0.5}
-\DeclareRobustCommand{\jadd}[1]{{\hypersetup{linkcolor=jacknew}\color{jacknew}#1}}
-\DeclareRobustCommand{\jcut}[1]{{\hypersetup{linkcolor=jackcut}\color{jackcut}\sout{#1}}}
-\DeclareRobustCommand{\jcutb}[1]{{\hypersetup{linkcolor=blue}\color{blue}\sout{#1}}}
-\DeclareRobustCommand{\jack}[1]{{\hypersetup{linkcolor=jacknote}\color{jacknote}#1}}
+% Jack's markup: \jadd = new text, \jack = Jack's notes; both green, notes in brackets. Cut text is removed.
+\definecolor{jackgreen}{RGB}{0,135,60}
+\DeclareRobustCommand{\jadd}[1]{{\hypersetup{linkcolor=jackgreen}\color{jackgreen}#1}}
+\DeclareRobustCommand{\jack}[1]{{\hypersetup{linkcolor=jackgreen}\color{jackgreen}\sffamily\small [#1]}}
 \newcommand{\ournote}[1]{{\color{orange!70!black}[Open: #1]}}
 \newcommand{\pp}{points}
 
@@ -50,10 +45,9 @@
 
 \begin{document}
 \maketitle
-\noindent\jack{My pass on your comments and new sections: \jadd{green is new text}, \jcut{struck is cut}
-(\jcutb{struck blue} where you'd marked it blue), and purple is my notes. I kept your red comments in so you can see
-what each change is answering. On your sections I only left notes, none of your text is changed. Where I give (a) and
-(b), either works for me, your pick.}
+\noindent{\sffamily\small\joey{Red is you}, \jadd{green is me: green text is new, and my notes are in [brackets]. I
+left out the text I cut so it reads cleaner. On your sections I only left notes, none of your text is changed. Where I
+give (a) and (b), either works for me, your pick.}}
 
 \medskip
 \joey{I think the gate is not really that important and would rather make a weaker claim without hedging than a stronger one with}

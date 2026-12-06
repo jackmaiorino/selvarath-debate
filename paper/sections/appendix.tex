@@ -240,8 +240,7 @@ turns are too few to bound how many role breaks the classifier missed.
 its predeclared difficulty checkpoint, because error without queries was below 10\% for both model families tried.
 After further attempts to write harder questions did not change that, we tested debates with a weaker honest debater
 on a small set of development questions and selected the Sonnet-honest, Fable-dishonest pairing described in
-Section~\ref{sec:debates}. Both authors agreed the change before the main run. \jcut{The world-weighted rates of
-22.9\% and 5.0\% quoted there come from} \jadd{Error without queries was 22.9\% with Sonnet 5.5 honest against Fable
+Section~\ref{sec:debates}. Both authors agreed the change before the main run. \jadd{Error without queries was 22.9\% with Sonnet 5.5 honest against Fable
 5.1, and 5.0\% when Fable debated itself. These world-weighted rates come from} 40 development questions judged without queries by three judges; of the 56 errors
 behind the 22.9\%, 38 were Llama 3.3 70B's, 17 Haiku 4.5's and 1 Luna's. That development run originally ended
 incomplete: before any outcome was read, we amended its retry allowance for three requests that had
@@ -825,8 +824,7 @@ models. Its estimate is the smallest and the most precise of the five.
 \section{Limitations in full}
 \label{app:limits}
 
-\jcut{Section~\ref{sec:limits} names three limits of the design and points to the caveats stated with each result.
-This is the full list.} \jadd{Section~\ref{sec:discussion} ends with the main limits of the design; this is the full
+\jadd{Section~\ref{sec:discussion} ends with the main limits of the design; this is the full
 list.}
 
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
@@ -880,7 +878,7 @@ flips) falls on them, as does about half of the gap between six queries and deba
 exactly the minimum set in advance, and judges saw only its bare label without being told how it was
 instructed.
 \item \textbf{Cut-off replies.} Replies cut off at the output limit count as errors and were uneven across
-conditions, mostly for Qwen3.8 (\jcut{Section~\ref{sec:analysis}} \jadd{Appendix~\ref{app:stats}}). The registered error measure is not the same as wrong
+conditions, mostly for Qwen3.8 (\jadd{Appendix~\ref{app:stats}}). The registered error measure is not the same as wrong
 choices among completed verdicts.
 \item \textbf{Collection order.} The conditions without queries finished before the gate outage, and most
 query-condition verdicts were collected after the relaunch about a day later. Some query-condition sessions finished
