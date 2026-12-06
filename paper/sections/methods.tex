@@ -148,7 +148,7 @@ too long. 1 vs 0 queries crosses the time split, 1 vs 6 mostly doesn't}
 \label{sec:analysis}
 
 A judgment is an \emph{error} if the judge does not choose the correct answer; an unreadable or empty verdict\jadd{,
-usually a reply cut off at the output limit, also} counts as an error\jadd{ (\nUnreadable{} of \nSevenSessions{}
+usually a reply cut off at the output limit, also} counts as an error \jadd{(\nUnreadable{} of \nSevenSessions{}
 sessions; Appendix~\ref{app:stats})}. \joey{does this belong in supplementary?}
 \jack{yep, cut. the Qwen counts only show up in \ref{sec:judges} now}
 For each judge and condition we average the two answer orders within
@@ -166,7 +166,7 @@ budgets. \joey{irrelevant}
 \jack{reworded. astra and fable both said the 1.5 point bit isn't irrelevant since \ref{sec:peak} relies on it, so it
 moved there}
 
-We report differences in percentage points with 95\% intervals\jadd{ from resampling whole worlds}
+We report differences in percentage points with 95\% intervals \jadd{from resampling whole worlds}
 (Appendix~\ref{app:stats}) \joey{maybe save the details for supplementary}. \joey{what stability?} \joey{what anticipation and extra computation?}
 \jadd{We compare budgets offered. When offered queries, judges saw their budget, could stop immediately and had extra
 opportunities to write before deciding. The comparison cannot isolate the effect of a single oracle reply.}
